@@ -1,0 +1,37 @@
+# Publie le jeu sur GitHub Pages.
+# Le moteur Godot (index.wasm, 39 Mo) dépasse la limite d'envoi du site GitHub :
+# on le récupère ici, tel quel, dans les modèles d'export officiels de Godot 4.7.2.
+name: Publier le jeu
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Moteur Godot web (officiel)
+        run: |
+          curl -sSL -o t.tpz https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+          unzip -p t.tpz templates/web_nothreads_release.zip > w.zip
+          mkdir site
+          unzip -p w.zip godot.wasm > site/index.wasm
+          cp index.* site/
+          ls -la site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
