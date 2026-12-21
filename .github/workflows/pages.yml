@@ -28,7 +28,9 @@ jobs:
           mkdir site
           unzip -p w.zip godot.wasm > site/index.wasm
           cp index.* site/
-          ls -la site
+          # ancienne version 3D 3.0, gardée à /v3/ (même moteur)
+          if [ -d v3 ]; then mkdir -p site/v3 && cp v3/* site/v3/ && cp site/index.wasm site/v3/index.wasm; fi
+          ls -la site site/v3 || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
