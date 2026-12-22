@@ -5,7 +5,7 @@ Jeu de fan personnel et non commercial, fait sous Godot 4.7 (export web, rendu C
 **Épisode 1 · « Celle qu'on oublie »** : une enquête complète en point & click, en vue subjective (on voit par les yeux de Dean, Sam parle à côté), dans des décors réalistes précalculés :
 
 - Main Street sous la pluie, la véranda de Walt, la maison Whitmore ;
-- le diner de Marge, le bureau du motel Prairie Rest et son gérant Hank ;
+- le diner de Marge, le bureau du motel Prairie Rest et son gérant Hank, la chambre 2 des frères ;
 - le salon abandonné des Whitmore, à la lampe, sous les rais de lune — et son panneau secret ;
 - le cimetière, le carré de la famille, et le dénouement sous l'orage.
 
