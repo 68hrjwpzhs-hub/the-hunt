@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797876555|2706678';
+const CACHE_VERSION = '1797951406|3301346';
 /** @type {string} */
 const CACHE_PREFIX = 'Supernatural - T-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
