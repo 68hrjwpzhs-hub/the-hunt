@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797951676|3704312';
+const CACHE_VERSION = '1797955063|3375338';
 /** @type {string} */
 const CACHE_PREFIX = 'Supernatural - T-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -73,7 +73,8 @@ async function fetchAndCache(event, cache, isCacheable) {
 	let response = await event.preloadResponse;
 	if (response == null) {
 		// Or, go over network.
-		response = await self.fetch(event.request);
+		response = event.request.mode === 'navigate' ? await self.fetch(event.request)
+			: await self.fetch(new Request(event.request.url, { cache: 'no-cache', credentials: 'same-origin' }));
 	}
 
 	if (ENSURE_CROSSORIGIN_ISOLATION_HEADERS) {
